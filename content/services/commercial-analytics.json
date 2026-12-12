@@ -1,0 +1,16 @@
+{
+  "slug": "commercial-analytics",
+  "published": true,
+  "order": 2,
+  "title": "Sales & Commercial Analytics",
+  "summary": "Find which products, customers and channels explain a change in revenue.",
+  "audience": "Sales teams and founders evaluating growth and customer retention.",
+  "inputs": "Order history with dates, products, customers, channels and available cost data.",
+  "deliverables": [
+    "Sales and margin breakdown",
+    "Customer and product segmentation",
+    "Recommended follow-up analyses"
+  ],
+  "timeline": "",
+  "pricing": ""
+}

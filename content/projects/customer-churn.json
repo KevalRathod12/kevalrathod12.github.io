@@ -1,0 +1,31 @@
+{
+  "slug": "customer-churn",
+  "published": true,
+  "featured": true,
+  "order": 2,
+  "title": "Customer Churn & Sales Analysis",
+  "category": "Commercial analytics",
+  "kind": "Internship project · Zidio",
+  "tools": [
+    "SQL",
+    "Python"
+  ],
+  "question": "Which customer groups should a retention team investigate first?",
+  "scope": "A customer retention and sales analysis developed during my business data analyst internship at Zidio Development.",
+  "method": "I combined sales analysis with churn prediction in SQL and Python to explore customer retention drivers. The business question was how to prioritise follow-up when sales and retention move differently.",
+  "findings": [
+    "A churn score estimates risk. Sales history adds commercial context to that risk.",
+    "A useful review separates customers at risk from customers already lost. Each group needs a different follow-up."
+  ],
+  "recommendations": [
+    "Compare churn rates across customer cohorts using the same observation window.",
+    "Run a small retention test with a comparison group before attributing changes to outreach."
+  ],
+  "limitations": "The public project demonstrates the analytical approach. Customer-level results, campaign uplift and revenue impact are not reported.",
+  "github": "https://github.com/KevalRathod12/Zidio-Project-3-Churn-Predication-Sales-Analysis",
+  "service": "commercial-analytics",
+  "cover": "",
+  "images": [],
+  "report": "",
+  "dashboard": ""
+}

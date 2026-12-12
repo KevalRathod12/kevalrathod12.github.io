@@ -1,0 +1,16 @@
+{
+  "slug": "power-bi",
+  "published": true,
+  "order": 3,
+  "title": "Power BI Dashboards",
+  "summary": "Bring scattered performance metrics into a report your team can explore.",
+  "audience": "Operations and finance teams that need a consistent view of their KPIs.",
+  "inputs": "Source exports, existing KPI definitions and reporting requirements.",
+  "deliverables": [
+    "Data model and KPI definitions",
+    "Interactive Power BI report",
+    "Refresh and handover notes"
+  ],
+  "timeline": "",
+  "pricing": ""
+}

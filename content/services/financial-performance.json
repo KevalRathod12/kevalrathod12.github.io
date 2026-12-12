@@ -1,0 +1,16 @@
+{
+  "slug": "financial-performance",
+  "published": true,
+  "order": 1,
+  "title": "Financial Performance Analysis",
+  "summary": "Understand where actual results diverge from budget and what to review first.",
+  "audience": "Finance leads and business owners reviewing monthly results.",
+  "inputs": "Actuals, budget, account mapping and a comparable prior period.",
+  "deliverables": [
+    "Budget vs. actual report",
+    "Margin and cost review by business unit",
+    "A prioritised list of variance drivers"
+  ],
+  "timeline": "",
+  "pricing": ""
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "fraud-detection",
+  "published": true,
+  "featured": true,
+  "order": 3,
+  "title": "Transaction Fraud Detection",
+  "category": "Risk analytics",
+  "kind": "Internship project · Zidio",
+  "tools": [
+    "Python",
+    "Scikit-learn"
+  ],
+  "question": "How can a review team balance missed fraud against unnecessary alerts?",
+  "scope": "An imbalanced dataset of 20,000 financial transactions, analysed as part of my internship at Zidio Development.",
+  "method": "I prepared transaction features and evaluated logistic regression, random forest, gradient boosting and isolation forest with ROC-AUC and confusion matrices.",
+  "findings": [
+    "Class imbalance makes overall accuracy a poor guide to operational performance.",
+    "The confusion matrix distinguishes missed fraud from false alerts. These errors have different business costs."
+  ],
+  "recommendations": [
+    "Compare candidate thresholds at the review volume the team can handle.",
+    "Validate performance on a later period and track the cost of false positives."
+  ],
+  "limitations": "No production deployment, model ranking or loss reduction is claimed. A threshold requires business cost and staffing assumptions.",
+  "github": "https://github.com/KevalRathod12/Zidio-Project-2-Fraud-Detection-Model",
+  "service": "reporting",
+  "cover": "",
+  "images": [],
+  "report": "",
+  "dashboard": ""
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Arial,sans-serif" fill="#faf9f5">
+<rect width="720" height="390" rx="18" fill="#1e1e20"/>
+<text x="34" y="49" font-size="25" font-weight="bold">Performance against budget</text>
+<text x="34" y="81" fill="#d1d1cf" font-size="18">FY 2025–26  ·  Independent case study  ·  ₹ lakh</text>
+<path d="M655 103V330" stroke="#bbb9b4" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-size="21">
+<text x="34" y="138" font-weight="bold">Net sales</text><text x="628" y="138" text-anchor="end">4,897 of 5,000</text>
+<rect x="34" y="155" width="621" height="32" fill="#414142" rx="5"/><rect x="34" y="155" width="608.2074" height="32" fill="#ffce38" rx="5"/>
+<text x="34" y="215" fill="#ffda66">97.9% of budget</text>
+<text x="34" y="253" font-weight="bold">EBITDA</text><text x="628" y="253" text-anchor="end">413 of 581.8</text>
+<rect x="34" y="270" width="621" height="32" fill="#414142" rx="5"/><rect x="34" y="270" width="440.83" height="32" fill="#efddaa" rx="5"/>
+<text x="34" y="330" fill="#efddaa">71.0% of budget</text><text x="655" y="356" text-anchor="end" fill="#d1d1cf" font-size="17">100% target</text>
+</g></svg>

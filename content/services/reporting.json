@@ -1,0 +1,16 @@
+{
+  "slug": "reporting",
+  "published": true,
+  "order": 4,
+  "title": "Reporting & Automation",
+  "summary": "Reduce repetitive spreadsheet work and make monthly reports easier to check.",
+  "audience": "Teams preparing recurring management reports from multiple sources.",
+  "inputs": "Sample exports, current report, deadlines and reconciliation rules.",
+  "deliverables": [
+    "Reusable reporting template",
+    "Data preparation and validation steps",
+    "Documented monthly workflow"
+  ],
+  "timeline": "",
+  "pricing": ""
+}

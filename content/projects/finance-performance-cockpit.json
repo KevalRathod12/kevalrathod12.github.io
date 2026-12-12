@@ -1,0 +1,34 @@
+{
+  "slug": "finance-performance-cockpit",
+  "published": true,
+  "featured": true,
+  "order": 1,
+  "title": "Finance Performance Cockpit",
+  "category": "Financial analytics",
+  "kind": "Independent case study",
+  "tools": [
+    "Power BI",
+    "SQL",
+    "DAX",
+    "Excel"
+  ],
+  "question": "Why did EBITDA miss budget by 29% when net sales were only 2.1% below plan?",
+  "scope": "FY 2025–26 management reporting case study. The model covers 972 finance and operations records across business units.",
+  "method": "I built a six-table star schema and 25+ DAX measures for actuals, budget and prior year. Eight SQL checks tested duplicates, account mapping, signs and unit-level variances.",
+  "findings": [
+    "Net sales came in at ₹4,897 lakh against a ₹5,000 lakh budget, a gap of ₹103 lakh.",
+    "EBITDA came in at ₹413 lakh against ₹581.8 lakh budgeted. The operating margin was about 8.4%, compared with 11.6% planned.",
+    "Engineered Components and MRO showed adverse variances of ₹90.2 lakh and ₹43.7 lakh respectively. Operating expenses exceeded budget by ₹45.6 lakh."
+  ],
+  "recommendations": [
+    "Review price, volume and product mix for the two units before adjusting sales targets.",
+    "Reconcile expense overruns by account and owner. Separate recurring costs from timing differences."
+  ],
+  "limitations": "These are findings from an independent scenario. Unit and expense views can overlap and should not be summed as a single bridge. No realised savings are claimed.",
+  "github": "",
+  "service": "financial-performance",
+  "cover": "",
+  "images": ["/uploads/finance-review.svg"],
+  "report": "",
+  "dashboard": ""
+}

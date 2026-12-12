@@ -1,0 +1,191 @@
+---
+import Layout from "../components/Layout.astro";
+import Cards from "../components/Cards.astro";
+import {
+  p,
+  arr,
+  url,
+  file,
+  web,
+  contact,
+  projects,
+  certs,
+  services,
+} from "../data";
+import { ArrowRight, Download, Printer, Copy, Mail } from "@lucide/astro";
+export function getStaticPaths() {
+  return [
+    "projects",
+    "services",
+    "about",
+    "certifications",
+    "work-with-me",
+  ].map((page) => ({ params: { page } }));
+}
+const { page } = Astro.params;
+const work = page === "work-with-me";
+const [title, desc] = {
+  projects: [
+    "Case Studies",
+    "Explore the business questions, data checks and recommendations behind my work.",
+  ],
+  services: [
+    "Services",
+    "Find the right starting point for your reporting, financial or commercial analysis.",
+  ],
+  about: ["About me", p.about],
+  certifications: [
+    "Certifications & Learning",
+    "Selected certifications, learning paths and job simulations.",
+  ],
+  "work-with-me": [
+    "Work with me",
+    "Need to explain a margin gap, make sense of sales trends or simplify a monthly report? I work remotely on defined projects and ongoing reporting.",
+  ],
+}[page];
+---
+
+<Layout active={page + "/"} title={title} description={desc} cta={!work}>
+  <section class="band">
+    <div class="wrap lead">
+      <div class="eyebrow">
+        {p.name} · {work ? p.role : "Portfolio"}
+      </div>
+      <h1>{title}</h1>
+      {page === "about" && p.photo && (
+        <img class="photo" src={file(p.photo)} alt={p.name} />
+      )}
+      <p>{desc}</p>
+      {work && (
+        <>
+          <div class="meta">
+            {p.available && (
+              <span>
+                <i></i>
+                {p.availability}
+              </span>
+            )}
+            {p.location} · {p.timezone}
+          </div>
+          <div class="actions no-print">
+            <a class="btn" href={contact()}>
+              Discuss a Project <Mail size={18} />
+            </a>
+            <button class="btn secondary" data-print>
+              Print / Save PDF <Printer size={18} />
+            </button>
+          </div>
+        </>
+      )}
+      {page === "about" && (
+        <div class="actions">
+          {p.resume && (
+            <a class="btn" href={file(p.resume)} download>
+              Download Resume <Download size={17} />
+            </a>
+          )}
+          {web(p.linkedin) && (
+            <a class="link" href={p.linkedin}>
+              LinkedIn ↗
+            </a>
+          )}
+          {web(p.github) && (
+            <a class="link" href={p.github}>
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+  <section class="wrap block">
+    {page === "projects" && <Cards items={projects} filters />}
+    {page === "services" && <Cards items={services} type="service" />}
+    {page === "certifications" && <Cards items={certs} type="cert" filters />}
+    {page === "about" && (
+      <>
+        <div class="split group">
+          <h2>Analytical toolkit</h2>
+          <div class="steps">
+            {arr(p.skills).map((i) => (
+              <div>{i}</div>
+            ))}
+          </div>
+        </div>
+        {[
+          ["Experience", p.experience],
+          ["Education", p.education],
+        ].map(([label, list]) => (
+          <div class="split group">
+            <h2>{label}</h2>
+            <div>
+              {arr(list).map((x) => (
+                <div class="entry">
+                  <span class="label">{x.dates}</span>
+                  <h3>{x.title}</h3>
+                  <strong>{x.place}</strong>
+                  <p>{x.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <a class="link" href={url("certifications/")}>
+          View credentials <ArrowRight size={16} />
+        </a>
+      </>
+    )}
+    {work && (
+      <div class="work">
+        <h2>Ways to collaborate</h2>
+        <div class="grid service group">
+          {arr(p.engagements).map((x) => (
+            <article class="pad">
+              <h3>{x.title}</h3>
+              <p>{x.detail}</p>
+            </article>
+          ))}
+        </div>
+        <div class="split group">
+          <div>
+            <h2>What to expect</h2>
+            <p>
+              We agree on the decision, scope, timeline and deliverables
+              upfront. I check the data, share progress, then walk you through
+              the findings, limitations and handover notes.
+            </p>
+          </div>
+          <div>
+            <h2>Relevant work</h2>
+            <div class="steps">
+              {projects
+                .filter((x) => x.featured)
+                .slice(0, 3)
+                .map((i) => (
+                  <div>
+                    <a href={url("projects/" + i.slug + "/")}>
+                      {i.title} <ArrowRight size={16} />
+                    </a>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </div>
+        <h2>Start a conversation</h2>
+        <p>
+          Send a brief description of your question, available data sources and
+          target date. Please leave confidential records out of the first email.
+        </p>
+        <div class="actions">
+          <a class="link" href={contact()}>
+            {p.email}
+          </a>
+          <button data-copy={p.email} class="copy" aria-label="Copy email">
+            <Copy size={17} />
+          </button>
+          {web(p.linkedin) && <a href={p.linkedin}>LinkedIn ↗</a>}
+        </div>
+      </div>
+    )}
+  </section>
+</Layout>

@@ -1,0 +1,140 @@
+---
+import Layout from "../../components/Layout.astro";
+import {
+  url,
+  web,
+  p,
+  arr,
+  pathFor,
+  file,
+  projects,
+  services,
+  contact,
+} from "../../data";
+import { ArrowLeft, ArrowUpRight, Link2, Download } from "@lucide/astro";
+export function getStaticPaths() {
+  return [...projects, ...services].map((i) => ({
+    params: { section: i.question ? "projects" : "services", slug: i.slug },
+    props: { i },
+  }));
+}
+const { i } = Astro.props;
+const proj = !!i.question;
+const section = Astro.params.section + "/";
+const blocks = proj
+  ? [
+      ["Business context", i.scope],
+      ["Analytical approach", i.method],
+      ["Key observations", i.findings],
+      ["Recommended next steps", i.recommendations],
+      ["Limitations", i.limitations],
+    ]
+  : [
+      ["Who it’s for", i.audience],
+      ["What I’ll need", i.inputs],
+      ["What you’ll receive", i.deliverables],
+      ["Typical timeline", i.timeline],
+      ["Pricing", i.pricing],
+    ];
+const related = projects
+  .filter((j) => j !== i && (proj ? j.slug !== i.slug : j.service === i.slug))
+  .slice(0, 3);
+const svc = services.find((s) => s.slug === i.service);
+---
+
+<Layout active={section} title={i.title} description={i.question || i.summary}>
+  <section class="band">
+    <div class="wrap lead">
+      <a class="link back" href={url(section)}>
+        <ArrowLeft size={16} /> All {proj ? "case studies" : "services"}
+      </a>
+      <div class="eyebrow">{i.kind || "Consulting service"}</div>
+      <h1>{i.title}</h1>
+      <p>{i.question || i.summary}</p>
+      <div class="actions">
+        {web(i.github) && (
+          <a class="btn" href={i.github}>
+            GitHub repository <ArrowUpRight size={18} />
+          </a>
+        )}
+        {!proj && (
+          <a class="btn" href={contact(i.title + " enquiry")}>
+            Discuss this service <ArrowUpRight size={18} />
+          </a>
+        )}
+        {web(i.dashboard) && (
+          <a class="link" href={i.dashboard}>
+            Open dashboard ↗
+          </a>
+        )}
+        {i.report && (
+          <a class="link" href={file(i.report)} download>
+            Download report <Download size={16} />
+          </a>
+        )}
+        <button class="link" data-copy="">
+          Copy link <Link2 size={17} />
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block detail">
+    <div>
+      {arr(i.images).map((v, n) => (
+        <button class="preview" data-zoom={file(v)}>
+          <img
+            src={file(v)}
+            alt={i.title + " preview " + (n + 1) + " · Click to expand"}
+          />
+        </button>
+      ))}
+      {blocks.map(
+        ([label, val]) =>
+          val &&
+          val.length > 0 && (
+            <section class="entry">
+              <h2>{label}</h2>
+              {Array.isArray(val) ? (
+                <ul>
+                  {val.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{val}</p>
+              )}
+            </section>
+          ),
+      )}
+    </div>
+    <aside>
+      {proj && (
+        <>
+          <h3>Tools used</h3>
+          <div class="tags">
+            {arr(i.tools).map((t) => (
+              <span>{t}</span>
+            ))}
+          </div>
+        </>
+      )}
+      {svc && (
+        <>
+          <h3>Related service</h3>
+          <a href={pathFor(svc)}>{svc.title} ↗</a>
+        </>
+      )}
+      {related.length > 0 && (
+        <>
+          <h3>More case studies</h3>
+          {related.map((j) => (
+            <a href={pathFor(j)}>{j.title} ↗</a>
+          ))}
+        </>
+      )}
+      <a class="link" href={url("work-with-me/")}>
+        Work with me ↗
+      </a>
+    </aside>
+  </section>
+</Layout>

@@ -1,0 +1,139 @@
+---
+import { p, url, web, contact, file, base } from "../data";
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+  Copy,
+  Download,
+  Mail,
+  ArrowRight,
+} from "@lucide/astro";
+import "../styles/site.css";
+const { title, description = p.intro, active = "", cta = true } = Astro.props;
+const links = [
+  ["Home", ""],
+  ["Services", "services/"],
+  ["Case Studies", "projects/"],
+  ["About", "about/"],
+  ["Certifications", "certifications/"],
+];
+const full = title ? title + " — " + p.name : p.name + " — " + p.role;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101011" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(url("share.png"), Astro.site)} />
+    <link rel="icon" href={url("mark.svg")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={url()}>
+          <img src={url("mark.svg")} width="35" height="35" alt="" />
+          {p.name}
+        </a>
+        <nav id="nav" aria-label="Main">
+          {links.map(([label, path]) => (
+            <a
+              aria-current={active === path ? "page" : undefined}
+              href={url(path)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="btn small" href={url("work-with-me/")}>
+          Let’s Talk <ArrowUpRight size={17} />
+        </a>
+        <button
+          class="menu"
+          aria-controls="nav"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <Menu />
+          <X />
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    {cta && (
+      <section class="cta">
+        <div class="wrap row">
+          <div>
+            <h2>What would you like to understand?</h2>
+            <p>
+              Tell me about the decision you’re facing and the data you have.
+            </p>
+          </div>
+          <a href={url("work-with-me/")} class="btn">
+            Discuss a Project <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
+    )}
+    <footer>
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <a class="brand" href={url()}>
+              <img src={url("mark.svg")} width="31" height="31" alt="" />
+              {p.name}
+            </a>
+            <p>{p.role}</p>
+          </div>
+          <div class="actions">
+            <a href={contact()}>{p.email}</a>
+            <button class="copy" data-copy={p.email} aria-label="Copy email">
+              <Copy size={16} />
+            </button>
+          </div>
+          <div class="actions">
+            {web(p.linkedin) && <a href={p.linkedin}>LinkedIn ↗</a>}
+            {web(p.github) && <a href={p.github}>GitHub ↗</a>}
+            {p.resume && (
+              <a href={file(p.resume)} download>
+                Resume <Download size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+        <div class="row end">
+          <span>
+            © {new Date().getFullYear()} {p.name}
+          </span>
+          <span>
+            {p.location} · {p.timezone}
+          </span>
+        </div>
+      </div>
+    </footer>
+    <div role="status" class="notice"></div>
+    <dialog id="viewer">
+      <button class="close" aria-label="Close preview">
+        <X />
+      </button>
+      <img alt="Expanded preview" />
+    </dialog>
+    <script is:inline src={url("ui.js")}></script>
+  </body>
+</html>

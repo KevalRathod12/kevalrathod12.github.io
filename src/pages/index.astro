@@ -1,0 +1,135 @@
+---
+import Layout from "../components/Layout.astro";
+import Cards from "../components/Cards.astro";
+import { p, url, projects, services, certs, arr, file } from "../data";
+import { ArrowRight, ArrowUpRight, MapPin, Download } from "@lucide/astro";
+const featured = projects.filter((i) => i.featured).slice(0, 3);
+const credentials = certs.filter((i) => i.featured).slice(0, 6);
+---
+
+<Layout>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="eyebrow">{p.role}</div>
+        <h1>
+          {p.heading}
+          <br />
+          <em>{p.accent}</em>
+        </h1>
+        <p>{p.intro}</p>
+        <div class="actions">
+          <a class="btn" href={url("projects/")}>
+            Explore Case Studies <ArrowRight size={18} />
+          </a>
+          <a class="btn secondary" href={url("work-with-me/")}>
+            Discuss a Project <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <div class="meta">
+          {p.available && (
+            <span>
+              <i></i>
+              {p.availability}
+            </span>
+          )}
+          <span>
+            <MapPin size={16} />
+            {p.location}
+          </span>
+        </div>
+      </div>
+      <img
+        class="hero-art"
+        src={url("visual.svg")}
+        alt=""
+        width="640"
+        height="510"
+      />
+    </div>
+  </section>
+  {featured.length > 0 && (
+    <section class="wrap block featured">
+      <div class="row heading">
+        <h2>Featured Case Studies</h2>
+        <a class="link" href={url("projects/")}>
+          View all projects <ArrowRight size={17} />
+        </a>
+      </div>
+      <Cards items={featured} />
+    </section>
+  )}
+  {services.length > 0 && (
+    <section class="band">
+      <div class="wrap block">
+        <div class="row heading">
+          <h2>How I can help</h2>
+          <a class="link" href={url("services/")}>
+            All services <ArrowRight size={17} />
+          </a>
+        </div>
+        <Cards type="service" items={services.slice(0, 4)} />
+      </div>
+    </section>
+  )}
+  <section class="wrap block split">
+    <div>
+      <div class="eyebrow">My approach</div>
+      <h2>From a business question to a practical next step</h2>
+    </div>
+    <div class="steps">
+      {[
+        "Define the decision and the business question.",
+        "Check data quality, coverage and assumptions.",
+        "Agree on metrics and compare performance.",
+        "Trace differences to their main drivers.",
+        "Explain the findings and their limits.",
+        "Recommend what to do or test next.",
+      ].map((step, n) => (
+        <div>
+          <b>0{n + 1}</b>
+          {step}
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap block split">
+      <div>
+        {p.photo && <img class="photo" src={file(p.photo)} alt={p.name} />}
+        <div class="eyebrow">About me</div>
+        <h2>{p.name}</h2>
+      </div>
+      <div>
+        <p>{p.about}</p>
+        <div class="actions">
+          <a class="link" href={url("about/")}>
+            More about me <ArrowRight size={16} />
+          </a>
+          {p.resume && (
+            <a href={file(p.resume)} download>
+              Resume <Download size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+  {arr(p.testimonials).map((t) => (
+    <blockquote class="wrap block">
+      <h3>“{t.detail}”</h3>
+      {t.title}
+    </blockquote>
+  ))}
+  {credentials.length > 0 && (
+    <section class="wrap block">
+      <div class="row heading">
+        <h2>Selected Credentials</h2>
+        <a class="link" href={url("certifications/")}>
+          All credentials <ArrowRight size={17} />
+        </a>
+      </div>
+      <Cards type="cert" items={credentials} />
+    </section>
+  )}
+</Layout>

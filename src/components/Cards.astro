@@ -1,0 +1,139 @@
+---
+import { arr, pathFor, file, web, url } from "../data";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChartNoAxesCombined,
+  ChartPie,
+  PanelsTopLeft,
+  Workflow,
+  Award,
+  ExternalLink,
+} from "@lucide/astro";
+const { items, type = "project", filters = false } = Astro.props;
+const tools = [...new Set(items.flatMap((i) => arr(i.tools)))];
+const icons = [ChartPie, ChartNoAxesCombined, PanelsTopLeft, Workflow];
+---
+
+{filters && (
+  <form class="filters" role="search">
+    <input
+      name="q"
+      type="search"
+      aria-label="Search"
+      placeholder={
+        type === "project" ? "Search case studies…" : "Search credentials…"
+      }
+    />
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {[...new Set(items.map((i) => i.category))].map((c) => (
+        <option>{c}</option>
+      ))}
+    </select>
+    {tools.length > 0 && (
+      <select name="tool" aria-label="Tool">
+        <option value="">All tools</option>
+        {tools.map((t) => (
+          <option>{t}</option>
+        ))}
+      </select>
+    )}
+    <button class="reset" type="button">
+      Reset
+    </button>
+  </form>
+)}
+<div class:list={["grid", type]}>
+  {items.map((i, index) => {
+    const Icon = icons[index % 4];
+    return (
+      <article
+        data-item
+        data-category={i.category}
+        data-tools={JSON.stringify(arr(i.tools))}
+      >
+        {type === "project" ? (
+          <>
+            <a class="cover" href={pathFor(i)} aria-label={i.title}>
+              <img
+                loading="lazy"
+                src={file(i.cover) || url("cover" + (index % 3) + ".svg")}
+                alt=""
+              />
+            </a>
+            <div class="pad">
+              <span class="label">{i.category}</span>
+              <h3>
+                <a href={pathFor(i)}>{i.title}</a>
+              </h3>
+              <p>{i.question}</p>
+              <div class="tags">
+                {arr(i.tools).map((t) => (
+                  <span>{t}</span>
+                ))}
+              </div>
+              <div class="row links">
+                <a class="link" href={pathFor(i)}>
+                  Read case study <ArrowRight size={16} />
+                </a>
+                {web(i.github) && (
+                  <a href={i.github}>
+                    GitHub <ArrowUpRight size={15} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </>
+        ) : type === "service" ? (
+          <a class="service-link" href={pathFor(i)}>
+            <Icon size={26} />
+            <h3>{i.title}</h3>
+            <p>{i.summary}</p>
+            <span class="link">
+              View service <ArrowRight size={16} />
+            </span>
+          </a>
+        ) : (
+          <div class="pad">
+            {i.image ? (
+              <button class="preview" data-zoom={file(i.image)}>
+                <img loading="lazy" src={file(i.image)} alt={i.title} />
+              </button>
+            ) : (
+              <Award size={30} />
+            )}
+            <p class="label">{i.kind}</p>
+            <h3>{i.title}</h3>
+            <p>
+              {i.issuer} · {i.date}
+            </p>
+            {i.identifier && <small>ID {i.identifier}</small>}
+            <div class="actions">
+              {web(i.url) && (
+                <a class="link" href={i.url}>
+                  Verify <ExternalLink size={16} />
+                </a>
+              )}
+              {i.file && (
+                <a
+                  class="link"
+                  href={file(i.file)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View credential ↗
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </article>
+    );
+  })}
+</div>
+{filters && (
+  <p class="empty" role="status" hidden>
+    No matches. Try another keyword or reset the filters.
+  </p>
+)}

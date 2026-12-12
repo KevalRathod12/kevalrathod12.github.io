@@ -1,0 +1,16 @@
+{
+ "name":"Keval Rathod",
+ "role":"Independent Analytics Consultant",
+ "heading":"Business data.",
+ "accent":"Better decisions.",
+ "intro":"I help businesses understand what drives revenue, costs and profitability through clear reporting and practical analysis.",
+ "about":"I’m Keval, an independent analytics consultant based in Rajkot, India. I started in application development and moved into analytics through data science and business intelligence internships. I like working on questions where the headline number hides a bigger story, such as why profits missed budget even when sales were close to plan.",
+ "photo":"","email":"kevalrathod2112@gmail.com","linkedin":"https://www.linkedin.com/in/kevalrathod","github":"https://github.com/KevalRathod12",
+ "location":"Rajkot, India","timezone":"IST (UTC+5:30)","availability":"Available for remote work","available":true,
+ "resume":"/uploads/Keval-Rathod-CV.pdf",
+ "skills":["Power BI · DAX · Power Query","SQL · MySQL · SQL Server","Python · Pandas · NumPy","Excel · Google Sheets"],
+ "experience":[{"title":"Business Data Analyst Intern","place":"Zidio Development","dates":"Jun – Aug 2025","detail":"Analysed transaction data, customer churn and sales trends. Built Power BI dashboards to track operational KPIs."},{"title":"Data Science Intern","place":"BrainyBeam Technologies","dates":"May – Jun 2025","detail":"Prepared housing data, tested regression models and built an interactive Streamlit price estimator."},{"title":"Application Developer Intern","place":"Rajeshwar Infotech","dates":"Jun 2023 – May 2024","detail":"Developed Flutter apps and integrated REST APIs and Firebase in an Agile team."}],
+ "education":[{"title":"B.Tech in Information Technology","place":"Atmiya Institute of Technology & Science","dates":"2024 – Expected Jul 2027","detail":"CGPA 8.3 / 10"},{"title":"Diploma in Information Technology","place":"Atmiya Institute of Technology & Science","dates":"2021 – 2024","detail":""}],
+ "engagements":[{"title":"One-time analysis","detail":"A defined business question, a documented analysis and a concise decision brief."},{"title":"Dashboard project","detail":"A short-term collaboration to define KPIs, build a report and hand over a refresh guide."},{"title":"Monthly reporting","detail":"Recurring performance reviews, variance commentary and a prioritised list of follow-up questions."},{"title":"Remote team support","detail":"Contract or employment opportunities with business, finance and analytics teams."}],
+ "testimonials":[]
+}

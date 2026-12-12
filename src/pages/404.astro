@@ -1,0 +1,14 @@
+---
+import Layout from "../components/Layout.astro";
+import { url } from "../data";
+---
+
+<Layout title="Page not found" active="404" cta={false}>
+  <div class="wrap lead">
+    <p>404</p>
+    <h1>Page not found</h1>
+    <a class="btn" href={url()}>
+      Back to home
+    </a>
+  </div>
+</Layout>
