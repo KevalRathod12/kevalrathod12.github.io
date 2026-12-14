@@ -266,15 +266,7 @@ nav a[aria-current]:after {
   font-size: 12px;
 }
 .eyebrow {
-  gap: 12px;
   font-size: 13px;
-}
-.eyebrow:before {
-  content: "";
-  background: var(--accent);
-  width: 32px;
-  height: 2px;
-  flex: none;
 }
 .hero h1 {
   font-size: clamp(45px, 5.2vw, 74px);
@@ -804,8 +796,8 @@ dialog::backdrop {
     gap: 6px;
   }
   .brand img {
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: auto;
   }
   .bar .btn {
     font-size: 13px;
@@ -843,6 +835,7 @@ dialog::backdrop {
   .hero .btn {
     flex: 1 1 100%;
   }
+  .brand img { width: 32px; }
   .brand {
     font-size: 16px;
   }

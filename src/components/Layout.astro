@@ -18,7 +18,7 @@ const links = [
   ["About", "about/"],
   ["Certifications", "certifications/"],
 ];
-const full = title ? title + " — " + p.name : p.name + " — " + p.role;
+const full = (title ? [title, p.name] : [p.name, p.role]).join(" ");
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -37,7 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(url("share.png"), Astro.site)} />
-    <link rel="icon" href={url("mark.svg")} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={url("rk-icon.svg")} />
   </head>
   <body>
     <a class="skip" href="#main">
@@ -46,7 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header>
       <div class="wrap bar">
         <a class="brand" href={url()}>
-          <img src={url("mark.svg")} width="35" height="35" alt="" />
+          <img src={url("mark.svg?v=rk")} width="49" height="32" alt="" />
           {p.name}
         </a>
         <nav id="nav" aria-label="Main">
@@ -96,7 +96,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <div class="row">
           <div>
             <a class="brand" href={url()}>
-              <img src={url("mark.svg")} width="31" height="31" alt="" />
+              <img src={url("mark.svg?v=rk")} width="42" height="27" alt="" />
               {p.name}
             </a>
             <p>{p.role}</p>

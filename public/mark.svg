@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42"><rect x="2" y="4" width="9" height="34" rx="1.5" fill="#ffce38"/><path d="M13 20L27 4H39L24 21L39 38H27L13 22Z" fill="#ffce38"/><path d="m13 22 6-7 20 23H27Z" fill="#c78c0b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" fill="#ffce38">
+  <title>RK</title>
+  <path fill-rule="evenodd" d="M1 34V2h14c7.5 0 12 4 12 10.6 0 4.5-2.4 8-6.6 9.6L28 34h-9.3l-6.5-10.6H9V34H1Zm8-25v7.7h5.7c2.9 0 4.4-1.4 4.4-3.9S17.6 9 14.7 9H9Z"/>
+  <path d="M30 2h8v12L46.7 2H56L44 17.2 56 34h-9.6L38 21.3V34h-8Z"/>
+  <path fill="#d79b12" d="M38 21.3l6-4.1L56 34h-9.6Z"/>
+</svg>
